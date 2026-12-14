@@ -6,10 +6,9 @@ A React front end for an NFT marketplace. It loads live collection, item and sel
 presents it as hot collections, new items with auction countdowns, top sellers, an explore page with sorting, and
 item and author pages reached by ID.
 
-> **Where the finished code is.** The completed internship build is on the
-> [`ryan-hotcollections`](https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace/tree/ryan-hotcollections)
-> branch, open as [pull request #2](https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace/pull/2), and the
-> live demo is built from it. `main` holds the instructor's starter code and the onboarding exercise.
+Built on the instructor's starter code: the onboarding exercise was merged in
+[pull request #1](https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace/pull/1) and the completed internship
+build in [pull request #2](https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace/pull/2).
 
 ## Screenshots
 
@@ -58,7 +57,6 @@ No API keys or environment variables are needed.
 ```sh
 git clone https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace.git
 cd nft-marketplace
-git checkout ryan-hotcollections
 npm ci
 npm start            # http://localhost:3000
 ```
