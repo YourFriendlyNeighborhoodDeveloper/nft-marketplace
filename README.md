@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+# NFT Marketplace (Ultraverse)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Live demo:** [yourfriendlyneighborhooddeveloper.github.io/nft-marketplace](https://yourfriendlyneighborhooddeveloper.github.io/nft-marketplace/) · Built for the Simplified.org virtual internship, September to October 2026.
 
-## Available Scripts
+A React front end for an NFT marketplace. It loads live collection, item and seller data from a REST API and
+presents it as hot collections, new items with auction countdowns, top sellers, an explore page with sorting, and
+item and author pages reached by ID.
 
-In the project directory, you can run:
+> **Where the finished code is.** The completed internship build is on the
+> [`ryan-hotcollections`](https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace/tree/ryan-hotcollections)
+> branch, open as [pull request #2](https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace/pull/2), and the
+> live demo is built from it. `main` holds the instructor's starter code and the onboarding exercise.
 
-### `npm start`
+## Screenshots
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Home | Hot Collections and New Items |
+| --- | --- |
+| ![Home page: "Create, sell or collect digital items" with an Explore button](docs/screenshots/home.png) | ![Hot Collections carousel with previous and next arrows above New Items cards showing auction countdowns](docs/screenshots/collections-and-new-items.jpg) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+![Explore page: a sort menu above item cards, two of them with auction countdowns](docs/screenshots/explore.jpg)
 
-### `npm test`
+## What I built
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Hot Collections:** a carousel with previous and next controls, loading skeletons and an error state
+  (`src/components/home/HotCollections.jsx`).
+- **New Items:** cards with a live countdown to each auction's expiry (`src/components/UI/Countdown.jsx`).
+- **Top Sellers**, and an **Explore** page that sorts by price (low to high, high to low) or by likes and loads more
+  items.
+- **Item details** (`/item-details/:nftId`) and **author** (`/author/:authorId`) pages. Each fetches the feeds in
+  parallel with `Promise.allSettled` and finds the record by ID, so one failing feed doesn't blank the page.
+- AOS scroll animations, responsive layout fixes, and `HashRouter` so deep links work on GitHub Pages.
 
-### `npm run build`
+## Tech stack
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| | Version |
+| --- | --- |
+| React | 17.0.2 |
+| React Router | 6 (`HashRouter`) |
+| Axios | 1.x |
+| AOS | 3.0.0-beta.6 |
+| Create React App (`react-scripts`) | 5.0.0 |
+| Hosting | GitHub Pages, from the `gh-pages` branch |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Data comes from `https://us-central1-nft-cloud-functions.cloudfunctions.net`: `hotCollections`, `newItems`,
+`topSellers` and `explore`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Prerequisites
 
-### `npm run eject`
+| Requirement | Version |
+| --- | --- |
+| Node.js | 14 or newer (the `react-scripts` 5 minimum); the live build was made with Node 24 |
+| npm | Bundled with Node.js |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+No API keys or environment variables are needed.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Run locally
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```sh
+git clone https://github.com/YourFriendlyNeighborhoodDeveloper/nft-marketplace.git
+cd nft-marketplace
+git checkout ryan-hotcollections
+npm ci
+npm start            # http://localhost:3000
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Build and deploy
 
-## Learn More
+```sh
+npm run build                 # production build in build/, served from /nft-marketplace/
+npx gh-pages -d build         # publish build/ to the gh-pages branch
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The base path comes from `homepage` in `package.json`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Tests
 
-### Code Splitting
+The project has no automated test suite; `npm run build` (a production build with Create React App's lint checks)
+is the verification step.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Credits
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Starter code, design and API: Simplified.org internship materials (starter commits by hannamitri). Internship work:
+Ryan Keeling.
